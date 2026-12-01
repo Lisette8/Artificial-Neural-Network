@@ -1,60 +1,58 @@
-# TP Deep Learning : Classification Fashion-MNIST avec un réseau de neurones (TensorFlow / Keras)
+# Deep Learning Lab: Fashion-MNIST Classification with a Neural Network (TensorFlow / Keras)
 
-Ce projet est un TP de deep learning. On construit un réseau de neurones entièrement connecté (ANN) avec TensorFlow/Keras pour classer des images de vêtements du dataset **Fashion-MNIST**, puis on compare plusieurs architectures.
+This project is a deep learning lab assignment. We build a fully connected neural network (ANN) with TensorFlow/Keras to classify clothing images from the **Fashion-MNIST** dataset, then compare several architectures.
 
-## Contenu du projet
+## Project contents
 
 ```
 .
-├── main.py             # Modèle de base : chargement, entraînement, évaluation, prédiction
-├── experiments.py      # Section 3 : comparaison des 4 architectures (A, B, C, D)
-├── data/               # Fichiers de données du TP
-├── requirements.txt    # Dépendances Python
+├── main.py             # Baseline model: loading, training, evaluation, prediction
+├── experiments.py      # Section 3: comparison of the 4 architectures (A, B, C, D)
+├── data/               # Lab data files
+├── requirements.txt    # Python dependencies
 └── README.md
 ```
 
-## Ce qui a été fait
+## What was done
 
-### 1. Modèle de base (`main.py`)
+### 1. Baseline model (`main.py`)
 
-- Chargement de Fashion-MNIST (60 000 images d'entraînement, 10 000 de test, 10 classes, images 28×28).
-- Visualisation d'exemples d'images.
-- Prétraitement : normalisation des pixels entre 0 et 1, puis aplatissement des images en vecteurs de 784 valeurs.
-- Architecture : `784 → 128 → 64 → 10` (activation ReLU, softmax en sortie).
-- Compilation avec l'optimiseur Adam et la loss `sparse_categorical_crossentropy`.
-- Entraînement sur 10 epochs (batch size 32, 20 % des données en validation).
-- Courbes d'apprentissage, évaluation sur le jeu de test et exemple de prédiction.
+- Loading Fashion-MNIST (60,000 training images, 10,000 test images, 10 classes, 28×28 images).
+- Visualization of sample images.
+- Preprocessing: pixel normalization between 0 and 1, then flattening the images into vectors of 784 values.
+- Architecture: `784 → 128 → 64 → 10` (ReLU activation, softmax output).
+- Compilation with the Adam optimizer and the `sparse_categorical_crossentropy` loss.
+- Training for 10 epochs (batch size 32, 20% of the data used for validation).
+- Learning curves, evaluation on the test set, and a prediction example.
 
-### 2. Expériences sur l'architecture (`experiments.py`)
+### 2. Architecture experiments (`experiments.py`)
 
-Quatre architectures sont entraînées avec exactement les mêmes hyperparamètres (seule l'architecture change) :
+Four architectures are trained with exactly the same hyperparameters (only the architecture changes):
 
-| Modèle | Architecture | Paramètres entraînables |
+| Model | Architecture | Trainable parameters |
 |---|---|---|
-| A | 784 → 32 → 10 | 25 450 |
-| B | 784 → 128 → 10 | 101 770 |
-| C | 784 → 128 → 64 → 10 | 109 386 |
-| D | 784 → 256 → 128 → 64 → 10 | 242 762 |
+| A | 784 → 32 → 10 | 25,450 |
+| B | 784 → 128 → 10 | 101,770 |
+| C | 784 → 128 → 64 → 10 | 109,386 |
+| D | 784 → 256 → 128 → 64 → 10 | 242,762 |
 
-Pour chaque modèle, le script compare :
+For each model, the script compares:
 
-- la **test accuracy**,
-- le **temps d'entraînement**,
-- le **nombre de paramètres entraînables**,
-- le **surapprentissage** (écart entre accuracy d'entraînement et de validation, courbes de loss).
+- the **test accuracy**,
+- the **training time**,
+- the **number of trainable parameters**,
+- **overfitting** (gap between training and validation accuracy, loss curves).
 
-Le script affiche un tableau récapitulatif et génère trois images : `learning_curves.png`, `loss_curves.png` et `comparison.png`.
+The script prints a summary table and generates three images: `learning_curves.png`, `loss_curves.png` and `comparison.png`.
 
+## Download the project
 
-## Télécharger le projet
-
-**Option 1 : avec Git**
+**Option 1: with Git**
 
 ```bash
 git clone https://github.com/Lisette8/Artificial-Neural-Network.git
 cd Artificial-Neural-Network
 ```
-
 
 ## Technologies
 
